@@ -193,7 +193,7 @@ Claude/Copilot skills that extend AI assistant capabilities.
   - Build a structured risk register for an AWS architecture.
 
 - **[inbox-organizer](../plugins/inbox-organizer/skills/inbox-organizer/SKILL.md)**
-  - |
+  - Organize and triage a Gmail inbox — categorize emails, draft replies, and summarize what needs attention.
 
 - **[prompt-generator](../plugins/prompt-engineering/skills/prompt-generator/SKILL.md)**
   - Generate production-quality prompts through structured discovery.

@@ -25,7 +25,33 @@ EOF
 get_field() {
   local file="$1"
   local field="$2"
-  grep "^${field}:" "$file" | head -1 | sed "s/^${field}: *//" | sed 's/^"//' | sed 's/"$//'
+  local value
+  value=$(grep "^${field}:" "$file" | head -1 | sed "s/^${field}: *//")
+
+  # YAML block scalar (| or >, with optional chomping indicator):
+  # the value is the following indented lines, joined.
+  if echo "$value" | grep -qE '^[|>][+-]?$'; then
+    awk -v field="$field" '
+      BEGIN { found=0; started=0 }
+      {
+        if (!started) {
+          if ($0 ~ "^" field ":") { started=1 }
+          next
+        }
+        if ($0 ~ /^[[:space:]]+/) {
+          line=$0
+          sub(/^[[:space:]]+/, "", line)
+          if (out == "") { out=line } else { out=out " " line }
+          next
+        }
+        exit
+      }
+      END { print out }
+    ' "$file"
+    return
+  fi
+
+  echo "$value" | sed 's/^"//' | sed 's/"$//'
 }
 
 capitalize() {
