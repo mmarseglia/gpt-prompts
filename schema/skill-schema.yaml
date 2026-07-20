@@ -18,7 +18,7 @@ properties:
     pattern: "^[a-z][a-z0-9-]*$"
     description: >
       Skill identifier (lowercase, hyphens). Must match the containing
-      directory name under skills/updated-skills/.
+      directory name under plugins/<plugin>/skills/.
     examples:
       - "prompt-generator"
       - "prompt-judge"

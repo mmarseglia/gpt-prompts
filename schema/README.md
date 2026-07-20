@@ -58,7 +58,7 @@ for file in $(git diff --cached --name-only | grep "^prompts/.*\.md$"); do
 done
 
 # Validate all staged skill files
-for file in $(git diff --cached --name-only | grep "^skills/updated-skills/.*/SKILL\.md$"); do
+for file in $(git diff --cached --name-only | grep "^plugins/.*/skills/.*/SKILL\.md$"); do
   if [ -f "$file" ]; then
     echo "Validating $file..."
     ./tests/validate-skill.sh "$file" || exit 1
@@ -245,7 +245,7 @@ The schema itself should be versioned if breaking changes occur:
 
 #### Name
 - Pattern: `^[a-z][a-z0-9-]*$`
-- Must match the containing directory name under `skills/updated-skills/`
+- Must match the containing directory name under `plugins/<plugin>/skills/`
 - Length: 2-50 characters
 - Good: `prompt-generator`, `code-reviewer`
 - Bad: `Prompt_Generator`, `my skill`
@@ -258,7 +258,7 @@ The schema itself should be versioned if breaking changes occur:
 ### Validating a Skill
 
 ```bash
-./tests/validate-skill.sh skills/updated-skills/my-skill/SKILL.md
+./tests/validate-skill.sh plugins/<plugin>/skills/my-skill/SKILL.md
 ```
 
 ## Future Enhancements

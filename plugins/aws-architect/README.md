@@ -10,7 +10,7 @@ This plugin provides an AWS Solutions Architect persona that guides you through 
 
 | Skill | Purpose |
 |-------|---------|
-| **aws-architect-orchestrator** | Main entry point — routes to sub-skills, manages conversation flow |
+| **aws-architect** | Main entry point — routes to sub-skills, manages conversation flow |
 | **aws-discovery** | Requirements gathering across business, technical, and compliance domains |
 | **aws-architecture-options** | Generates 2-4 architecture approaches with tradeoff comparison tables |
 | **aws-deep-architecture** | Detailed architecture covering networking, IAM, compute, data, observability, DR, cost, and operations |

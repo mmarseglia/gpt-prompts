@@ -27,7 +27,7 @@ Validates a single `SKILL.md` file via the skill schema validator:
 
 **Usage:**
 ```bash
-./tests/validate-skill.sh skills/updated-skills/prompt-generator/SKILL.md
+./tests/validate-skill.sh plugins/prompt-engineering/skills/prompt-generator/SKILL.md
 ```
 
 ### validate-all.sh
@@ -112,7 +112,7 @@ Always validate before committing:
 ./tests/validate-prompt.sh prompts/coding/your-new-prompt.md
 
 # Validate a single skill
-./tests/validate-skill.sh skills/updated-skills/your-new-skill/SKILL.md
+./tests/validate-skill.sh plugins/<plugin>/skills/your-new-skill/SKILL.md
 
 # Validate all prompts and skills
 ./tests/validate-all.sh
