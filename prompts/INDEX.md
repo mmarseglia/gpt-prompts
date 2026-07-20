@@ -156,17 +156,53 @@ grep -r "required: false" prompts/ --include="*.md"
 
 Claude/Copilot skills that extend AI assistant capabilities.
 
-- **[meeting-prep](../skills/updated-skills/meeting-prep/SKILL.md)**
+- **[admin-assistant](../plugins/admin-assistant/skills/admin-assistant/SKILL.md)**
+  - Personal administrative assistant — manage email, calendar, documents, and tasks through a unified workflow.
+
+- **[meeting-prep](../plugins/admin-assistant/skills/meeting-prep/SKILL.md)**
   - Prepare for recurring team meetings (1:1s, team syncs, standups) by gathering context from Google Calendar, Gmail, Slack, and Jira/Confluence into a concise, fully-cited pre-meeting brief.
 
-- **[prompt-generator](../skills/updated-skills/prompt-generator/SKILL.md)**
+- **[one-on-one-prep](../plugins/admin-assistant/skills/one-on-one-prep/SKILL.md)**
+  - Prepare a context summary report before a one-on-one (1:1) meeting by gathering activity from Outlook calendar/email, Slack, Teams, Jira, recently updated Confluence pages, and previous 1:1 notes in Notion, then appending the report to that person's 1:1 page in Notion.
+
+- **[aws-architect](../plugins/aws-architect/skills/aws-architect/SKILL.md)**
+  - AWS Solutions Architect — comprehensive architectural documentation, diagrams, and implementation guidance for AWS systems.
+
+- **[aws-architecture-options](../plugins/aws-architect/skills/aws-architecture-options/SKILL.md)**
+  - Generate and compare 2-4 viable AWS architecture options with tradeoff analysis.
+
+- **[aws-architecture-review](../plugins/aws-architect/skills/aws-architecture-review/SKILL.md)**
+  - Review and validate an existing or proposed AWS architecture against requirements and best practices.
+
+- **[aws-compliance-assessment](../plugins/aws-architect/skills/aws-compliance-assessment/SKILL.md)**
+  - Assess regulatory compliance requirements for AWS architectures — COPPA, GDPR, HIPAA, PCI-DSS, SOC 2, FedRAMP, and other frameworks.
+
+- **[aws-deep-architecture](../plugins/aws-architect/skills/aws-deep-architecture/SKILL.md)**
+  - Produce the detailed recommended AWS architecture covering networking, IAM, compute, data, integration, security, observability, reliability, performance, cost, and operations.
+
+- **[aws-diagrams](../plugins/aws-architect/skills/aws-diagrams/SKILL.md)**
+  - Generate Mermaid diagram-as-code for AWS architectures.
+
+- **[aws-discovery](../plugins/aws-architect/skills/aws-discovery/SKILL.md)**
+  - Requirements gathering for AWS architecture engagements.
+
+- **[aws-iac-guide](../plugins/aws-architect/skills/aws-iac-guide/SKILL.md)**
+  - Generate Infrastructure-as-Code implementation guidance, project structure, and code snippets for AWS architectures using Terraform or AWS CDK.
+
+- **[aws-risk-register](../plugins/aws-architect/skills/aws-risk-register/SKILL.md)**
+  - Build a structured risk register for an AWS architecture.
+
+- **[inbox-organizer](../plugins/inbox-organizer/skills/inbox-organizer/SKILL.md)**
+  - |
+
+- **[prompt-generator](../plugins/prompt-engineering/skills/prompt-generator/SKILL.md)**
   - Generate production-quality prompts through structured discovery.
 
-- **[prompt-judge](../skills/updated-skills/prompt-judge/SKILL.md)**
+- **[prompt-judge](../plugins/prompt-engineering/skills/prompt-judge/SKILL.md)**
   - Evaluate and refine prompts for production deployment.
 
-- **[prompt-optimizer](../skills/updated-skills/prompt-optimizer/SKILL.md)**
+- **[prompt-optimizer](../plugins/prompt-engineering/skills/prompt-optimizer/SKILL.md)**
   - Optimize prompts for token efficiency while preserving functionality.
 
-*Last updated: 2026-06-11*
+*Last updated: 2026-07-20*
 *To regenerate: `scripts/generate-index.sh`*
