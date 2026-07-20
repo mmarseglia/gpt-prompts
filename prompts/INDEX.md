@@ -11,6 +11,13 @@ Quick reference for finding and discovering prompts in this repository.
   - Models: [gpt-5.2, claude-opus-4-5]
   - Variables: context,metrics,audience,
 
+### Coaching
+- **[Agile Coaching Assistant](coaching/agile-assistant.md)**
+  - Description: Expert Agile coaching partner for mid-maturity Kanban teams in an enterprise environment, supporting facilitation, team dynamics, action planning, and real-time guidance.
+  - Tags: [agile, kanban, coaching, facilitation, dora-metrics, distributed-teams, enterprise]
+  - Models: [claude-opus-4-7, claude-sonnet-4-6]
+  - Variables: current_challenge,team_context,output_type,
+
 ### Coding
 - **[Refactor a Function Safely](coding/refactor-function.md)**
   - Description: Stepwise refactor with reasoning, diff, and tests.
@@ -26,7 +33,7 @@ Quick reference for finding and discovering prompts in this repository.
   - Variables: topic,audience,goal,
 
 - **[Persuasive Facebook Marketplace Listing](writing/facebook-marketplace-listing.md)**
-  - Description: Craft a truthful, persuasive classified ad using Cialdini’s principles to sell items quickly.
+  - Description: Craft a truthful, persuasive classified ad using Cialdini's principles to sell items quickly.
   - Tags: [marketplace, sales, persuasion, listing]
   - Models: [gpt-5.2, claude-opus-4-5]
   - Variables: item_description,item_photo,item_age,condition_notes,accessories,pickup_area,delivery_option,price_info,selling_reason,time_pressure,interest_signals,
@@ -41,17 +48,31 @@ Quick reference for finding and discovering prompts in this repository.
   - Description: Mentor-style prompt to guide volunteer event planners through project management for a one-day training session.
   - Tags: [project-management,event-planning,mentoring,scouting]
   - Models: [gpt-5.2]
-  - Variables: project_name,event_date,event_location,target_audience,expected_attendance,project_goal,your_role,key_stakeholders,budget,confirmed_resources,known_constraints,current_status,communication_channels,your_pm_experience_level,mentoring_style_preference,project_name,event_date,event_location,target_audience,expected_attendance,project_goal,your_role,key_stakeholders,budget,confirmed_resources,known_constraints,current_status,communication_channels,your_pm_experience_level,mentoring_style_preference,
+  - Variables: project_name,event_date,event_location,target_audience,expected_attendance,project_goal,your_role,key_stakeholders,budget,confirmed_resources,known_constraints,current_status,communication_channels,your_pm_experience_level,mentoring_style_preference,
 
 
 ## By Tag
 
+- **agile**:
+  - [coaching/agile-assistant.md](coaching/agile-assistant.md)
 - **analysis**:
   - [analysis/data-summary.md](analysis/data-summary.md)
 - **blog**:
   - [writing/blog-outline.md](writing/blog-outline.md)
+- **coaching**:
+  - [coaching/agile-assistant.md](coaching/agile-assistant.md)
+- **distributed-teams**:
+  - [coaching/agile-assistant.md](coaching/agile-assistant.md)
+- **dora-metrics**:
+  - [coaching/agile-assistant.md](coaching/agile-assistant.md)
+- **enterprise**:
+  - [coaching/agile-assistant.md](coaching/agile-assistant.md)
 - **event-planning**:
   - [writing/project-management-mentor-event-planning.md](writing/project-management-mentor-event-planning.md)
+- **facilitation**:
+  - [coaching/agile-assistant.md](coaching/agile-assistant.md)
+- **kanban**:
+  - [coaching/agile-assistant.md](coaching/agile-assistant.md)
 - **listing**:
   - [writing/facebook-marketplace-listing.md](writing/facebook-marketplace-listing.md)
 - **marketplace**:
@@ -95,6 +116,10 @@ Quick reference for finding and discovering prompts in this repository.
 - [writing/gpt-generator.md](writing/gpt-generator.md)
 - [writing/facebook-marketplace-listing.md](writing/facebook-marketplace-listing.md)
 - [writing/blog-outline.md](writing/blog-outline.md)
+### claude-opus-4-7
+- [coaching/agile-assistant.md](coaching/agile-assistant.md)
+### claude-sonnet-4-6
+- [coaching/agile-assistant.md](coaching/agile-assistant.md)
 ### gpt-5.2
 - [analysis/data-summary.md](analysis/data-summary.md)
 - [coding/refactor-function.md](coding/refactor-function.md)
@@ -131,6 +156,9 @@ grep -r "required: false" prompts/ --include="*.md"
 
 Claude/Copilot skills that extend AI assistant capabilities.
 
+- **[meeting-prep](../skills/updated-skills/meeting-prep/SKILL.md)**
+  - Prepare for recurring team meetings (1:1s, team syncs, standups) by gathering context from Google Calendar, Gmail, Slack, and Jira/Confluence into a concise, fully-cited pre-meeting brief.
+
 - **[prompt-generator](../skills/updated-skills/prompt-generator/SKILL.md)**
   - Generate production-quality prompts through structured discovery.
 
@@ -140,5 +168,5 @@ Claude/Copilot skills that extend AI assistant capabilities.
 - **[prompt-optimizer](../skills/updated-skills/prompt-optimizer/SKILL.md)**
   - Optimize prompts for token efficiency while preserving functionality.
 
-*Last updated: 2026-03-09*
+*Last updated: 2026-06-11*
 *To regenerate: `scripts/generate-index.sh`*
