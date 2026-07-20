@@ -1,0 +1,8 @@
+{
+  "name": "admin-assistant",
+  "description": "Personal administrative assistant skills: unified email/calendar/document/task workflow (admin-assistant), recurring-meeting prep briefs (meeting-prep), and 1:1 prep reports appended to Notion (one-on-one-prep).",
+  "author": {
+    "name": "Mike Marseglia"
+  },
+  "keywords": ["assistant", "email", "calendar", "meetings", "productivity"]
+}

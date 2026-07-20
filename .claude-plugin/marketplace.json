@@ -25,6 +25,13 @@
       "description": "Gmail inbox triage: categorize emails, draft replies, and summarize what needs attention.",
       "category": "productivity",
       "keywords": ["email", "inbox", "triage"]
+    },
+    {
+      "name": "admin-assistant",
+      "source": "./plugins/admin-assistant",
+      "description": "Administrative assistant skills: email/calendar/task workflows, meeting prep briefs, and 1:1 prep reports.",
+      "category": "productivity",
+      "keywords": ["assistant", "meetings", "email", "calendar"]
     }
   ]
 }
