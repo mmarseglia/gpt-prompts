@@ -11,6 +11,13 @@
       "description": "Prompt engineering workflow: generate (prompt-generator), evaluate (prompt-judge), and compress (prompt-optimizer) production prompts.",
       "category": "productivity",
       "keywords": ["prompts", "prompt-engineering"]
+    },
+    {
+      "name": "aws-architect",
+      "source": "./plugins/aws-architect",
+      "description": "AWS Solutions Architect skill suite: discovery, architecture options, deep architecture, review, Mermaid diagrams, IaC guidance, risk registers, compliance assessment.",
+      "category": "cloud",
+      "keywords": ["aws", "architecture", "terraform", "cdk"]
     }
   ]
 }

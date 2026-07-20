@@ -1,0 +1,8 @@
+{
+  "name": "aws-architect",
+  "description": "AWS Solutions Architect — comprehensive architectural documentation, diagrams, and implementation guidance for AWS systems. Includes modular skills for discovery, architecture options, deep architecture, architecture review, Mermaid diagrams, IaC guidance (Terraform/CDK), risk registers, and compliance assessment.",
+  "author": {
+    "name": "Mike Marseglia"
+  },
+  "keywords": ["aws", "architecture", "cloud", "infrastructure", "terraform", "cdk", "solutions-architect"]
+}
