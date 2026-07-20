@@ -1,0 +1,8 @@
+{
+  "name": "prompt-library",
+  "description": "Reusable prompt library exposed as slash commands: refactor-function, blog-outline, data-summary, agile-assistant, gpt-generator, facebook-marketplace-listing, project-management-mentor-event-planning. Generated from prompts/ by scripts/convert-prompt-to-command.js.",
+  "author": {
+    "name": "Mike Marseglia"
+  },
+  "keywords": ["prompts", "templates", "writing", "coding", "analysis"]
+}

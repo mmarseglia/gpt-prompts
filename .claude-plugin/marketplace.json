@@ -32,6 +32,13 @@
       "description": "Administrative assistant skills: email/calendar/task workflows, meeting prep briefs, and 1:1 prep reports.",
       "category": "productivity",
       "keywords": ["assistant", "meetings", "email", "calendar"]
+    },
+    {
+      "name": "prompt-library",
+      "source": "./plugins/prompt-library",
+      "description": "The repo's prompt collection as ready-to-run slash commands (e.g. /prompt-library:refactor-function).",
+      "category": "productivity",
+      "keywords": ["prompts", "templates"]
     }
   ]
 }
