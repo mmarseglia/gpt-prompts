@@ -12,10 +12,11 @@
 
 - Marketplace `name` is exactly `gpt-prompts` (kebab-case; not on the reserved-names list in the docs).
 - **No `version` field** in any `plugin.json` or marketplace plugin entry. Version resolution falls through to the git commit SHA, so every pushed commit is a new version (documented behavior: "the simplest setup for internal or actively-developed plugins"). Do not add `version` anywhere.
-- Plugin names are kebab-case: `prompt-engineering`, `aws-architect`, `inbox-organizer`, `prompt-library`.
+- Plugin names are kebab-case: `prompt-engineering`, `aws-architect`, `inbox-organizer`, `admin-assistant`, `prompt-library`.
 - Plugin `source` paths are relative, start with `./`, contain no `..`, and resolve from the marketplace root (the repo root).
 - All scripts use Bash or Node.js built-ins only (no `npm install`, no external YAML parsers) — existing repo convention.
-- Org policy: no mass file removal. The only deletions are 6 zip archives whose contents are verified as preserved unpacked (Task 6) — each verified with a `diff` before `git rm`.
+- Org policy: no mass file removal. The only deletions are 6 zip archives whose contents are verified as preserved unpacked (Task 7) — each verified with a `diff` before `git rm`.
+- Pre-existing baseline failure: `prompts/JUDGE_REPORT.md` fails `tests/validate-all.sh` on `main` (it is a report, not a prompt — see the caveat in `CLAUDE.md`). Task 6 excludes it from the batch scan; do NOT add prompt frontmatter to it.
 - The `prompts/` directory is NOT deleted or moved. It remains the cross-model (GPT + Claude) source of truth; the `prompt-library` plugin's commands are generated Claude-native copies.
 - Author name in all manifests: `Mike Marseglia`.
 - Each task ends with `claude plugin validate .` passing (exit 0) from the repo root before commit. If the `claude` CLI is unavailable in the execution environment, substitute `node -e "JSON.parse(require('fs').readFileSync('<file>','utf8'))"` for each JSON manifest touched and note this in the commit message.
@@ -40,6 +41,9 @@ gpt-prompts/
 │   ├── inbox-organizer/
 │   │   ├── .claude-plugin/plugin.json
 │   │   └── skills/inbox-organizer/SKILL.md
+│   ├── admin-assistant/
+│   │   ├── .claude-plugin/plugin.json
+│   │   └── skills/{admin-assistant,meeting-prep,one-on-one-prep}/
 │   └── prompt-library/
 │       ├── .claude-plugin/plugin.json
 │       └── commands/             # generated from prompts/ by converter script
@@ -51,7 +55,7 @@ gpt-prompts/
 └── (aws-architect.plugin, *.skill zips)  # REMOVED in Task 6 after parity check
 ```
 
-Removed by moves: `skills/updated-skills/` (emptied by Task 1), `skills/aws-architect/` (emptied by Task 2).
+Removed by moves: `skills/updated-skills/` (emptied by Tasks 1 and 4), `skills/aws-architect/` (emptied by Task 2), `skills/one-on-one-prep-SKILL.md` (moved by Task 4).
 
 ---
 
@@ -77,7 +81,7 @@ git mv skills/updated-skills/prompt-judge plugins/prompt-engineering/skills/prom
 git mv skills/updated-skills/prompt-optimizer plugins/prompt-engineering/skills/prompt-optimizer
 ```
 
-Expected: `skills/updated-skills/` no longer exists (git removes empty dirs); `plugins/prompt-engineering/skills/` contains 3 skill directories, and `plugins/prompt-engineering/skills/prompt-generator/references/questions.md` exists.
+Expected: `skills/updated-skills/` now contains only `admin-assistant/` and `meeting-prep/` (they move in Task 4); `plugins/prompt-engineering/skills/` contains 3 skill directories, and `plugins/prompt-engineering/skills/prompt-generator/references/questions.md` exists.
 
 - [ ] **Step 2: Write the plugin manifest**
 
@@ -230,7 +234,7 @@ git commit -m "feat: add aws-architect plugin (9 skills) to marketplace"
 
 **Interfaces:**
 - Consumes: `inbox-organizer.skill` zip at repo root (archive layout: `inbox-organizer/SKILL.md`).
-- Produces: plugin `inbox-organizer` with one skill. Task 6 relies on this extraction existing before it removes the zip.
+- Produces: plugin `inbox-organizer` with one skill. Task 7 relies on this extraction existing before it removes the zip.
 
 - [ ] **Step 1: Extract the skill from the archive**
 
@@ -299,7 +303,80 @@ git commit -m "feat: add inbox-organizer plugin extracted from .skill archive"
 
 ---
 
-### Task 4: `prompt-library` plugin — convert prompts to slash commands
+### Task 4: `admin-assistant` plugin
+
+**Files:**
+- Create: `plugins/admin-assistant/.claude-plugin/plugin.json`
+- Move: `skills/updated-skills/admin-assistant/` → `plugins/admin-assistant/skills/admin-assistant/`
+- Move: `skills/updated-skills/meeting-prep/` → `plugins/admin-assistant/skills/meeting-prep/` (includes `references/source-queries.md` and `references/brief-template.md`)
+- Move: `skills/one-on-one-prep-SKILL.md` (flat file at nonstandard path) → `plugins/admin-assistant/skills/one-on-one-prep/SKILL.md`
+- Modify: `.claude-plugin/marketplace.json` (append entry)
+
+**Interfaces:**
+- Consumes: `.claude-plugin/marketplace.json` from Task 1.
+- Produces: plugin `admin-assistant` with 3 skills whose frontmatter names are `admin-assistant`, `meeting-prep`, and `one-on-one-prep` (verified in source frontmatter; the flat file's frontmatter already says `name: one-on-one-prep`). Note: `meeting-prep/SKILL.md` has a `version: 0.1.0` line in its skill frontmatter — that is skill metadata, NOT the plugin `version` field banned by Global Constraints; leave it as is.
+
+- [ ] **Step 1: Move the three skills**
+
+```bash
+mkdir -p plugins/admin-assistant/.claude-plugin plugins/admin-assistant/skills
+git mv skills/updated-skills/admin-assistant plugins/admin-assistant/skills/admin-assistant
+git mv skills/updated-skills/meeting-prep plugins/admin-assistant/skills/meeting-prep
+mkdir -p plugins/admin-assistant/skills/one-on-one-prep
+git mv skills/one-on-one-prep-SKILL.md plugins/admin-assistant/skills/one-on-one-prep/SKILL.md
+```
+
+Expected: `skills/updated-skills/` no longer exists (now fully emptied); `plugins/admin-assistant/skills/` contains 3 directories; `plugins/admin-assistant/skills/meeting-prep/references/` contains 2 files.
+
+- [ ] **Step 2: Write the plugin manifest**
+
+Create `plugins/admin-assistant/.claude-plugin/plugin.json` with exactly:
+
+```json
+{
+  "name": "admin-assistant",
+  "description": "Personal administrative assistant skills: unified email/calendar/document/task workflow (admin-assistant), recurring-meeting prep briefs (meeting-prep), and 1:1 prep reports appended to Notion (one-on-one-prep).",
+  "author": {
+    "name": "Mike Marseglia"
+  },
+  "keywords": ["assistant", "email", "calendar", "meetings", "productivity"]
+}
+```
+
+- [ ] **Step 3: Append the marketplace entry**
+
+In `.claude-plugin/marketplace.json`, append to `plugins`:
+
+```json
+{
+  "name": "admin-assistant",
+  "source": "./plugins/admin-assistant",
+  "description": "Administrative assistant skills: email/calendar/task workflows, meeting prep briefs, and 1:1 prep reports.",
+  "category": "productivity",
+  "keywords": ["assistant", "meetings", "email", "calendar"]
+}
+```
+
+- [ ] **Step 4: Validate**
+
+```bash
+claude plugin validate .
+claude plugin validate ./plugins/admin-assistant
+for f in plugins/admin-assistant/skills/*/SKILL.md; do node tests/validate-skill-frontmatter.js "$f"; done
+```
+
+Expected: exit 0 everywhere; 3 SKILL.md files validate; 4 plugins listed in the marketplace.
+
+- [ ] **Step 5: Commit**
+
+```bash
+git add .claude-plugin plugins
+git commit -m "feat: add admin-assistant plugin (admin-assistant, meeting-prep, one-on-one-prep skills)"
+```
+
+---
+
+### Task 5: `prompt-library` plugin — convert prompts to slash commands
 
 **Files:**
 - Create: `scripts/convert-prompt-to-command.js`
@@ -463,7 +540,7 @@ claude plugin validate .
 claude plugin validate ./plugins/prompt-library
 ```
 
-Expected: exit 0, 4 plugins listed, no YAML-frontmatter errors on the generated command files.
+Expected: exit 0, 5 plugins listed, no YAML-frontmatter errors on the generated command files.
 
 - [ ] **Step 8: Commit**
 
@@ -477,7 +554,7 @@ via scripts/convert-prompt-to-command.js (re-run after editing a prompt)."
 
 ---
 
-### Task 5: Repoint validation and helper tooling at the new layout
+### Task 6: Repoint validation and helper tooling at the new layout
 
 **Files:**
 - Modify: `tests/validate-all.sh` (skills path + manifest validation section)
@@ -485,10 +562,12 @@ via scripts/convert-prompt-to-command.js (re-run after editing a prompt)."
 - Modify: `scripts/generate-index.sh:167-187` (skills scan path + link paths)
 
 **Interfaces:**
-- Consumes: `plugins/*/skills/*/SKILL.md` layout from Tasks 1–3; manifests from Tasks 1–4.
+- Consumes: `plugins/*/skills/*/SKILL.md` layout from Tasks 1–4; manifests from Tasks 1–5.
 - Produces: `tests/validate-all.sh` (same CLI, now also validates JSON manifests and runs `claude plugin validate` when available); `scripts/new-skill.sh <plugin> <skill-name>` (signature gains a plugin argument).
 
 - [ ] **Step 1: Update `tests/validate-all.sh`**
+
+In the prompts `find` command, add `! -name "JUDGE_REPORT.md"` alongside the existing `! -name "INDEX.md"` exclusion (JUDGE_REPORT.md is a report, not a prompt — pre-existing batch failure on main; see `CLAUDE.md`'s caveat).
 
 Replace the line `SKILLS_DIR="$REPO_ROOT/skills/updated-skills"` with:
 
@@ -535,7 +614,7 @@ Then update the summary math: change `TOTAL=$((PROMPT_TOTAL + SKILL_TOTAL))` to 
 - [ ] **Step 2: Run it to verify it passes on the new layout**
 
 Run: `tests/validate-all.sh`
-Expected: exit 0. Skills count is 13 (3 prompt-engineering + 9 aws-architect + 1 inbox-organizer); manifests count is 5 (1 marketplace + 4 plugins). If skills count is 0, the `-path "*/skills/*"` filter is wrong — stop and fix before continuing.
+Expected: exit 0 (JUDGE_REPORT.md now excluded, so prompts are 7/7). Skills count is 16 (3 prompt-engineering + 9 aws-architect + 1 inbox-organizer + 3 admin-assistant); manifests count is 6 (1 marketplace + 5 plugins). If skills count is 0, the `-path "*/skills/*"` filter is wrong — stop and fix before continuing.
 
 - [ ] **Step 3: Update `scripts/new-skill.sh`**
 
@@ -573,7 +652,7 @@ Also change `NAME="$1"`'s old guard `if [ -z "$NAME" ]` block — it is fully re
 - [ ] **Step 4: Test `new-skill.sh`**
 
 ```bash
-scripts/new-skill.sh 2>&1 | head -3          # usage text, lists 4 plugins
+scripts/new-skill.sh 2>&1 | head -3          # usage text, lists 5 plugins
 scripts/new-skill.sh prompt-engineering tmp-test-skill
 node tests/validate-skill-frontmatter.js plugins/prompt-engineering/skills/tmp-test-skill/SKILL.md || true
 rm -rf plugins/prompt-engineering/skills/tmp-test-skill
@@ -596,7 +675,7 @@ scripts/generate-index.sh
 grep -c 'plugins/' prompts/INDEX.md
 ```
 
-Expected: script exits 0; grep count ≥ 13 (one link per skill pointing into `plugins/`).
+Expected: script exits 0; grep count ≥ 16 (one link per skill pointing into `plugins/`).
 
 - [ ] **Step 7: Commit**
 
@@ -607,13 +686,13 @@ git commit -m "chore: repoint validators, new-skill, and index generator at plug
 
 ---
 
-### Task 6: Retire superseded zip archives (verified parity, targeted removal)
+### Task 7: Retire superseded zip archives (verified parity, targeted removal)
 
 **Files:**
 - Delete: `aws-architect.plugin`, `inbox-organizer.skill`, `skills/aws-architect.skill`, `skills/prompt-generator.skill`, `skills/prompt-judge.skill`, `skills/prompt-optimizer.skill`
 
 **Interfaces:**
-- Consumes: unpacked plugins from Tasks 1–3.
+- Consumes: unpacked plugins from Tasks 1–4.
 - Produces: nothing — removal only. Org policy note: this is a targeted 6-file cleanup with per-file content verification, not a mass removal; all unique content is preserved unpacked and in git history.
 
 - [ ] **Step 1: Verify content parity for each archive**
@@ -662,16 +741,17 @@ Expected: validate-all passes; `git status` clean after commit except `skills/` 
 
 ---
 
-### Task 7: Documentation and team auto-discovery settings
+### Task 8: Documentation and team auto-discovery settings
 
 **Files:**
 - Modify: `.gitignore` (allow `.claude/settings.json` to be tracked)
 - Create: `.claude/settings.json`
 - Modify: `README.md` (layout section + new Plugin Marketplace section + skills section paths)
 - Modify: `AGENTS.md` (structure rules + key-file paths)
+- Modify: `CLAUDE.md` (Commands + Structure sections)
 
 **Interfaces:**
-- Consumes: final marketplace/plugin layout from Tasks 1–6.
+- Consumes: final marketplace/plugin layout from Tasks 1–7.
 - Produces: teammate onboarding path — trusting the repo folder prompts installation of the `gpt-prompts` marketplace via `extraKnownMarketplaces`.
 
 - [ ] **Step 1: Track `.claude/settings.json` while keeping local settings ignored**
@@ -710,6 +790,7 @@ Make these changes:
 │   ├── prompt-engineering/   # prompt-generator, prompt-judge, prompt-optimizer skills
 │   ├── aws-architect/        # 9-skill AWS solutions-architect suite
 │   ├── inbox-organizer/      # inbox triage skill
+│   ├── admin-assistant/      # admin-assistant, meeting-prep, one-on-one-prep skills
 │   └── prompt-library/       # prompts/ converted to slash commands (generated)
 ├── skills/
 │   └── _template/       # Template for new skills
@@ -731,6 +812,7 @@ This repo is a private Claude Code plugin marketplace named `gpt-prompts`.
 /plugin install prompt-engineering@gpt-prompts
 /plugin install aws-architect@gpt-prompts
 /plugin install inbox-organizer@gpt-prompts
+/plugin install admin-assistant@gpt-prompts
 /plugin install prompt-library@gpt-prompts
 ```
 
@@ -778,23 +860,29 @@ repo whose entries pin `ref: stable` per the
 
 3. In `## Editing skills`, change the copy destination to `plugins/<plugin>/skills/<name>/` and the creation command to `scripts/new-skill.sh <plugin> <name>`.
 
-- [ ] **Step 5: Validate and commit**
+- [ ] **Step 5: Update CLAUDE.md**
+
+1. In `## Commands`, change the single-skill validation example to `tests/validate-skill.sh plugins/<plugin>/skills/<name>/SKILL.md` and the scaffold line to `scripts/new-skill.sh <plugin> <skill-name>`.
+2. Replace the "Known caveat" paragraph with: `` `tests/validate-all.sh` excludes `prompts/JUDGE_REPORT.md` (a report, not a prompt) and also validates the marketplace and plugin manifests. ``
+3. In `## Structure`, replace the `skills/updated-skills/...` bullet and the `skills/aws-architect/` bullet with a single bullet describing the marketplace layout: `.claude-plugin/marketplace.json` catalog, plugins under `plugins/<plugin>/` (manifest `.claude-plugin/plugin.json`, skills at `plugins/<plugin>/skills/<name>/SKILL.md`, generated commands at `plugins/prompt-library/commands/`). Remove the `*.skill`/`*.plugin` zip-archive bullet (archives are removed in Task 7) and add a note that plugins declare no `version` field by design (git-SHA versioning).
+
+- [ ] **Step 6: Validate and commit**
 
 ```bash
 tests/validate-all.sh
 claude plugin validate .
-git add .gitignore .claude/settings.json README.md AGENTS.md
+git add .gitignore .claude/settings.json README.md AGENTS.md CLAUDE.md
 git commit -m "docs: document plugin marketplace usage, versioning policy, and team auto-discovery"
 ```
 
 ---
 
-### Task 8: End-to-end installation test
+### Task 9: End-to-end installation test
 
 **Files:** none created — verification only (uses local `claude` CLI state, cleaned up afterward).
 
 **Interfaces:**
-- Consumes: the complete marketplace from Tasks 1–7.
+- Consumes: the complete marketplace from Tasks 1–8.
 
 - [ ] **Step 1: Add the marketplace from the local checkout and confirm registration**
 
@@ -811,6 +899,7 @@ Expected: list output includes an entry with `"name": "gpt-prompts"` and a local
 claude plugin install prompt-engineering@gpt-prompts
 claude plugin install aws-architect@gpt-prompts
 claude plugin install inbox-organizer@gpt-prompts
+claude plugin install admin-assistant@gpt-prompts
 claude plugin install prompt-library@gpt-prompts
 ```
 
@@ -824,7 +913,7 @@ find ~/.claude/plugins/cache/gpt-prompts -name 'SKILL.md' | wc -l
 find ~/.claude/plugins/cache/gpt-prompts -path '*commands*' -name '*.md' | wc -l
 ```
 
-Expected: 4 plugin directories; 13 SKILL.md files; 7 command files.
+Expected: 5 plugin directories; 16 SKILL.md files; 7 command files.
 
 - [ ] **Step 4: Clean up the test installation**
 
