@@ -16,11 +16,11 @@ tests/validate-all.sh
 
 # Validate a single prompt or skill
 tests/validate-prompt.sh prompts/<category>/<name>.md
-tests/validate-skill.sh skills/updated-skills/<name>/SKILL.md
+tests/validate-skill.sh plugins/<plugin>/skills/<name>/SKILL.md
 
 # Scaffold new content
 scripts/new-prompt.sh <category> <name>     # e.g. scripts/new-prompt.sh coding debug-error
-scripts/new-skill.sh <skill-name>
+scripts/new-skill.sh <plugin> <skill-name>
 
 # Regenerate the catalog after adding/renaming prompts or skills
 scripts/generate-index.sh
@@ -29,14 +29,12 @@ scripts/generate-index.sh
 scripts/search-prompts.sh
 ```
 
-Known caveat: `tests/validate-all.sh` validates every `.md` under `prompts/` except `_template.md` and `INDEX.md`, so `prompts/JUDGE_REPORT.md` (a report, not a prompt) currently fails the batch run. Don't "fix" it by adding prompt frontmatter to it.
+`tests/validate-all.sh` excludes `prompts/JUDGE_REPORT.md` (a report, not a prompt) and also validates the marketplace and plugin manifests.
 
 ## Structure
 
 - `prompts/<category>/*.md` — prompts grouped by use case (`coding/`, `writing/`, `analysis/`, `coaching/`). The `use_case` frontmatter field must match the directory name. Template: `prompts/_template.md`. Catalog: `prompts/INDEX.md` (generated — regenerate, don't hand-edit wholesale).
-- `skills/updated-skills/<name>/SKILL.md` — active skills covered by validation. `name` in frontmatter must match the directory name. Template: `skills/_template/SKILL.md`. Optional `references/` subdirectory for supporting files.
-- `skills/aws-architect/` — a multi-skill suite (orchestrator `SKILL.md` plus sub-skills like `aws-discovery/`, `aws-diagrams/`). It lives outside `updated-skills/`, so `validate-all.sh` does **not** cover it.
-- `*.skill` / `*.plugin` files (root and `skills/`) — binary ZIP archives, packaged skill/plugin bundles for distribution. Don't edit them as text; they are built from the corresponding source directories.
+- This repo is a Claude Code plugin marketplace: `.claude-plugin/marketplace.json` is the catalog; each plugin lives under `plugins/<plugin>/` with a `.claude-plugin/plugin.json` manifest, skills at `plugins/<plugin>/skills/<name>/SKILL.md` (`name` in frontmatter must match the directory name; template: `skills/_template/SKILL.md`), and generated commands at `plugins/prompt-library/commands/`. Plugins declare no `version` field by design — Claude Code resolves versions from the git commit SHA.
 - `schema/` — frontmatter schemas (`prompt-schema.yaml`, `skill-schema.yaml`) that the Node validators in `tests/` enforce.
 - `tests/example-runs/<prompt>/YYYY-MM-DD-<model>-<status>.md` — documented real test runs.
 - `docs/MODEL_COMPATIBILITY.md` — model compatibility matrix; keep aligned with `tested_with` frontmatter.
