@@ -565,6 +565,44 @@ via scripts/convert-prompt-to-command.js (re-run after editing a prompt)."
 - Consumes: `plugins/*/skills/*/SKILL.md` layout from Tasks 1–4; manifests from Tasks 1–5.
 - Produces: `tests/validate-all.sh` (same CLI, now also validates JSON manifests and runs `claude plugin validate` when available); `scripts/new-skill.sh <plugin> <skill-name>` (signature gains a plugin argument).
 
+- [ ] **Step 0: Fix block-scalar support in `tests/validate-skill-frontmatter.js`**
+
+Discovered in Task 3 review: the validator's `getField` only reads same-line values, so a block-scalar field (`description: |` followed by an indented line — used by `plugins/inbox-organizer/skills/inbox-organizer/SKILL.md`) is read as the literal `|` and fails the min-length check. In `tests/validate-skill-frontmatter.js`, replace the `getField` function body's value handling so that when the captured value is `|`, `|-`, `>`, or `>-`, the function returns the following indented block joined with spaces. Replace the existing `getField` function (lines 20–34) with:
+
+```javascript
+function getField(yaml, fieldName) {
+  const regex = new RegExp(`^${fieldName}:\\s*(.+)$`, 'm');
+  const match = yaml.match(regex);
+  if (!match) return null;
+
+  let value = match[1].trim();
+
+  // YAML block scalar (| or >, with optional chomping indicator):
+  // the value is the following indented lines, joined.
+  if (/^[|>][+-]?$/.test(value)) {
+    const lines = yaml.split('\n');
+    const startIdx = lines.findIndex((l) => l.match(new RegExp(`^${fieldName}:`)));
+    const block = [];
+    for (let i = startIdx + 1; i < lines.length; i++) {
+      if (lines[i].trim() === '') { block.push(''); continue; }
+      if (!/^\s+/.test(lines[i])) break;
+      block.push(lines[i].trim());
+    }
+    return block.join(' ').trim();
+  }
+
+  // Remove quotes
+  if ((value.startsWith('"') && value.endsWith('"')) ||
+      (value.startsWith("'") && value.endsWith("'"))) {
+    value = value.slice(1, -1);
+  }
+
+  return value;
+}
+```
+
+Verify: `node tests/validate-skill-frontmatter.js plugins/inbox-organizer/skills/inbox-organizer/SKILL.md` now exits 0, and `node tests/validate-skill-frontmatter.js plugins/prompt-engineering/skills/prompt-judge/SKILL.md` (plain-scalar description) still exits 0.
+
 - [ ] **Step 1: Update `tests/validate-all.sh`**
 
 In the prompts `find` command, add `! -name "JUDGE_REPORT.md"` alongside the existing `! -name "INDEX.md"` exclusion (JUDGE_REPORT.md is a report, not a prompt — pre-existing batch failure on main; see `CLAUDE.md`'s caveat).
