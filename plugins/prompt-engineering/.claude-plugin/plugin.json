@@ -1,0 +1,8 @@
+{
+  "name": "prompt-engineering",
+  "description": "Prompt engineering workflow skills: generate production-quality prompts (prompt-generator), evaluate and refine them for production (prompt-judge), and compress them for token efficiency (prompt-optimizer).",
+  "author": {
+    "name": "Mike Marseglia"
+  },
+  "keywords": ["prompts", "prompt-engineering", "evaluation", "optimization"]
+}

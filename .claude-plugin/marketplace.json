@@ -1,0 +1,16 @@
+{
+  "name": "gpt-prompts",
+  "owner": {
+    "name": "Mike Marseglia"
+  },
+  "description": "Private marketplace of Claude Code plugins: prompt engineering skills, AWS solutions architecture skills, inbox organization, and a reusable prompt library.",
+  "plugins": [
+    {
+      "name": "prompt-engineering",
+      "source": "./plugins/prompt-engineering",
+      "description": "Prompt engineering workflow: generate (prompt-generator), evaluate (prompt-judge), and compress (prompt-optimizer) production prompts.",
+      "category": "productivity",
+      "keywords": ["prompts", "prompt-engineering"]
+    }
+  ]
+}
