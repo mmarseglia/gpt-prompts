@@ -18,6 +18,13 @@
       "description": "AWS Solutions Architect skill suite: discovery, architecture options, deep architecture, review, Mermaid diagrams, IaC guidance, risk registers, compliance assessment.",
       "category": "cloud",
       "keywords": ["aws", "architecture", "terraform", "cdk"]
+    },
+    {
+      "name": "inbox-organizer",
+      "source": "./plugins/inbox-organizer",
+      "description": "Gmail inbox triage: categorize emails, draft replies, and summarize what needs attention.",
+      "category": "productivity",
+      "keywords": ["email", "inbox", "triage"]
     }
   ]
 }

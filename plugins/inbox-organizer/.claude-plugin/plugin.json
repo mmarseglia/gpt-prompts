@@ -1,0 +1,8 @@
+{
+  "name": "inbox-organizer",
+  "description": "Organize and triage a Gmail inbox — categorize emails, draft replies, and summarize what needs attention.",
+  "author": {
+    "name": "Mike Marseglia"
+  },
+  "keywords": ["email", "inbox", "gmail", "productivity", "triage"]
+}
