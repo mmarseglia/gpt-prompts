@@ -17,4 +17,5 @@ node_modules/
 *.bak
 
 # Claude local settings
-.claude/
+.claude/*
+!.claude/settings.json

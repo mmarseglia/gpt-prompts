@@ -9,11 +9,11 @@ Thank you for contributing to this prompt repository! This guide will help you a
 scripts/new-prompt.sh <category> <name>
 
 # Create a new skill
-scripts/new-skill.sh <skill-name>
+scripts/new-skill.sh <plugin> <skill-name>
 
 # Validate before committing
 tests/validate-prompt.sh prompts/<category>/<name>.md
-tests/validate-skill.sh skills/updated-skills/<skill-name>/SKILL.md
+tests/validate-skill.sh plugins/<plugin>/skills/<skill-name>/SKILL.md
 tests/validate-all.sh
 
 # Update the index
@@ -145,13 +145,13 @@ If this is a collaborative repository:
 
 **Option A: Use the helper script (recommended)**
 ```bash
-scripts/new-skill.sh my-new-skill
+scripts/new-skill.sh my-plugin my-new-skill
 ```
 
 **Option B: Manual creation**
 ```bash
-mkdir -p skills/updated-skills/my-new-skill
-cp skills/_template/SKILL.md skills/updated-skills/my-new-skill/SKILL.md
+mkdir -p plugins/my-plugin/skills/my-new-skill
+cp skills/_template/SKILL.md plugins/my-plugin/skills/my-new-skill/SKILL.md
 ```
 
 ### 2. Fill in the Frontmatter
@@ -195,7 +195,7 @@ Optionally create a `references/` subdirectory for supporting materials.
 ### 4. Validate the Skill
 
 ```bash
-tests/validate-skill.sh skills/updated-skills/my-new-skill/SKILL.md
+tests/validate-skill.sh plugins/my-plugin/skills/my-new-skill/SKILL.md
 ```
 
 ### 5. Update the Index

@@ -1,0 +1,10 @@
+{
+  "extraKnownMarketplaces": {
+    "gpt-prompts": {
+      "source": {
+        "source": "github",
+        "repo": "mmarseglia/gpt-prompts"
+      }
+    }
+  }
+}

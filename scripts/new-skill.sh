@@ -4,23 +4,30 @@
 
 set -e
 
-NAME="$1"
+PLUGIN="${1:-}"
+NAME="${2:-}"
 
-if [ -z "$NAME" ]; then
-  echo "Usage: $0 <skill-name>"
+if [ -z "$PLUGIN" ] || [ -z "$NAME" ]; then
+  echo "Usage: $0 <plugin> <skill-name>"
   echo ""
   echo "Examples:"
-  echo "  $0 code-reviewer"
-  echo "  $0 test-generator"
+  echo "  $0 prompt-engineering code-reviewer"
+  echo "  $0 aws-architect aws-cost-review"
   echo ""
-  echo "Existing skills:"
-  ls -d skills/updated-skills/*/ 2>/dev/null | sed 's|skills/updated-skills/||g' | sed 's|/||g' | grep -v "^$" | sed 's/^/  - /'
+  echo "Existing plugins:"
+  ls -d plugins/*/ 2>/dev/null | sed 's|plugins/||; s|/||' | sed 's/^/  - /'
   exit 1
 fi
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(dirname "$SCRIPT_DIR")"
-SKILL_DIR="$REPO_ROOT/skills/updated-skills/$NAME"
+
+if [ ! -d "$REPO_ROOT/plugins/$PLUGIN" ]; then
+  echo "Error: Plugin not found: plugins/$PLUGIN"
+  exit 1
+fi
+
+SKILL_DIR="$REPO_ROOT/plugins/$PLUGIN/skills/$NAME"
 TEMPLATE_FILE="$REPO_ROOT/skills/_template/SKILL.md"
 NEW_FILE="$SKILL_DIR/SKILL.md"
 

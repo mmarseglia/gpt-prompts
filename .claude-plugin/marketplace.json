@@ -1,0 +1,44 @@
+{
+  "name": "gpt-prompts",
+  "owner": {
+    "name": "Mike Marseglia"
+  },
+  "description": "Private marketplace of Claude Code plugins: prompt engineering skills, AWS solutions architecture skills, inbox organization, and a reusable prompt library.",
+  "plugins": [
+    {
+      "name": "prompt-engineering",
+      "source": "./plugins/prompt-engineering",
+      "description": "Prompt engineering workflow: generate (prompt-generator), evaluate (prompt-judge), and compress (prompt-optimizer) production prompts.",
+      "category": "productivity",
+      "keywords": ["prompts", "prompt-engineering"]
+    },
+    {
+      "name": "aws-architect",
+      "source": "./plugins/aws-architect",
+      "description": "AWS Solutions Architect skill suite: discovery, architecture options, deep architecture, review, Mermaid diagrams, IaC guidance, risk registers, compliance assessment.",
+      "category": "cloud",
+      "keywords": ["aws", "architecture", "terraform", "cdk"]
+    },
+    {
+      "name": "inbox-organizer",
+      "source": "./plugins/inbox-organizer",
+      "description": "Gmail inbox triage: categorize emails, draft replies, and summarize what needs attention.",
+      "category": "productivity",
+      "keywords": ["email", "inbox", "triage"]
+    },
+    {
+      "name": "admin-assistant",
+      "source": "./plugins/admin-assistant",
+      "description": "Administrative assistant skills: email/calendar/task workflows, meeting prep briefs, and 1:1 prep reports.",
+      "category": "productivity",
+      "keywords": ["assistant", "meetings", "email", "calendar"]
+    },
+    {
+      "name": "prompt-library",
+      "source": "./plugins/prompt-library",
+      "description": "The repo's prompt collection as ready-to-run slash commands (e.g. /prompt-library:refactor-function).",
+      "category": "productivity",
+      "keywords": ["prompts", "templates"]
+    }
+  ]
+}

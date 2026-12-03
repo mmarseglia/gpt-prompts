@@ -28,7 +28,7 @@ fi
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(dirname "$SCRIPT_DIR")"
 PROMPTS_DIR="$REPO_ROOT/prompts"
-SKILLS_DIR="$REPO_ROOT/skills/updated-skills"
+SKILLS_DIR="$REPO_ROOT/plugins"
 
 echo "Searching for: $QUERY (type: $SEARCH_TYPE)"
 echo "================================"
@@ -58,10 +58,10 @@ if [ -d "$SKILLS_DIR" ]; then
   echo "--- Skills ---"
   case "$SEARCH_TYPE" in
     keyword)
-      grep -r -E "(name|description):.*$QUERY" "$SKILLS_DIR" --include="*.md" -l -i | grep -v "_template" || true
+      grep -r -E "(name|description):.*$QUERY" "$SKILLS_DIR" --include="SKILL.md" -l -i | grep "/skills/" || true
       ;;
     all|*)
-      grep -r "$QUERY" "$SKILLS_DIR" --include="*.md" -l -i | grep -v "_template" || true
+      grep -r "$QUERY" "$SKILLS_DIR" --include="SKILL.md" -l -i | grep "/skills/" || true
       ;;
   esac
 fi

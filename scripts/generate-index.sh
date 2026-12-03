@@ -25,7 +25,33 @@ EOF
 get_field() {
   local file="$1"
   local field="$2"
-  grep "^${field}:" "$file" | head -1 | sed "s/^${field}: *//" | sed 's/^"//' | sed 's/"$//'
+  local value
+  value=$(grep "^${field}:" "$file" | head -1 | sed "s/^${field}: *//")
+
+  # YAML block scalar (| or >, with optional chomping indicator):
+  # the value is the following indented lines, joined.
+  if echo "$value" | grep -qE '^[|>][+-]?$'; then
+    awk -v field="$field" '
+      BEGIN { found=0; started=0 }
+      {
+        if (!started) {
+          if ($0 ~ "^" field ":") { started=1 }
+          next
+        }
+        if ($0 ~ /^[[:space:]]+/) {
+          line=$0
+          sub(/^[[:space:]]+/, "", line)
+          if (out == "") { out=line } else { out=out " " line }
+          next
+        }
+        exit
+      }
+      END { print out }
+    ' "$file"
+    return
+  fi
+
+  echo "$value" | sed 's/^"//' | sed 's/"$//'
 }
 
 capitalize() {
@@ -164,9 +190,9 @@ grep -r "required: false" prompts/ --include="*.md"
 EOF
 
 # Add Skills section
-SKILLS_DIR="$REPO_ROOT/skills/updated-skills"
+SKILLS_DIR="$REPO_ROOT/plugins"
 if [ -d "$SKILLS_DIR" ]; then
-  skill_files=("$SKILLS_DIR"/*/SKILL.md)
+  skill_files=("$SKILLS_DIR"/*/skills/*/SKILL.md)
   if [ -f "${skill_files[0]}" ]; then
     cat >> "$INDEX_FILE" << 'EOF'
 
@@ -176,7 +202,7 @@ Claude/Copilot skills that extend AI assistant capabilities.
 
 EOF
 
-    for skill_file in "$SKILLS_DIR"/*/SKILL.md; do
+    for skill_file in "$SKILLS_DIR"/*/skills/*/SKILL.md; do
       if [ -f "$skill_file" ]; then
         skill_dir=$(basename "$(dirname "$skill_file")")
         skill_name=$(get_field "$skill_file" "name")
@@ -184,7 +210,7 @@ EOF
         # Truncate description to first sentence
         skill_desc_short=$(echo "$skill_desc" | sed 's/\. .*/./; s/^"//; s/"$//')
 
-        relative_path="../skills/updated-skills/$skill_dir/SKILL.md"
+        relative_path="../${skill_file#"$REPO_ROOT/"}"
         cat >> "$INDEX_FILE" << EOF
 - **[$skill_name]($relative_path)**
   - $skill_desc_short

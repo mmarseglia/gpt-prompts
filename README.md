@@ -8,6 +8,50 @@ Lightweight structure for storing, discovering, and iterating on generative AI p
 3. **Add a prompt**: `scripts/new-prompt.sh <category> <name>`
 4. **Validate**: `tests/validate-all.sh` before committing
 
+## Plugin Marketplace
+
+This repo is a private Claude Code plugin marketplace named `gpt-prompts`.
+
+### Install
+
+```shell
+/plugin marketplace add mmarseglia/gpt-prompts
+/plugin install prompt-engineering@gpt-prompts
+/plugin install aws-architect@gpt-prompts
+/plugin install inbox-organizer@gpt-prompts
+/plugin install admin-assistant@gpt-prompts
+/plugin install prompt-library@gpt-prompts
+```
+
+Trusting this repo folder in Claude Code also offers the marketplace
+automatically (see `.claude/settings.json`).
+
+### Private-repo access
+
+Installation uses your normal git credentials (`gh auth login` for HTTPS or an
+`ssh-agent` key). For reliable background auto-updates of a private
+marketplace, run `gh auth setup-git` once and consider exporting
+`CLAUDE_CODE_PLUGIN_KEEP_MARKETPLACE_ON_FAILURE=1` so a failed background pull
+keeps the last-good clone instead of re-cloning.
+
+### Versioning
+
+Plugins intentionally declare **no** `version` field, so Claude Code uses the
+git commit SHA: every commit pushed to `main` is a new version, picked up by
+`/plugin marketplace update` and auto-update. Do not add `version` to
+`plugin.json` — a stale pinned version silently stops updates for all users.
+If stable/latest release channels are ever needed, create a second marketplace
+repo whose entries pin `ref: stable` per the
+[release-channels docs](https://code.claude.com/docs/en/plugin-marketplaces#version-resolution-and-release-channels).
+
+### Editing plugins
+
+- Skills live in `plugins/<plugin>/skills/<name>/SKILL.md`; validate with `tests/validate-all.sh`.
+- `plugins/prompt-library/commands/` is **generated** — edit the source prompt
+  under `prompts/` and re-run
+  `node scripts/convert-prompt-to-command.js prompts/<category>/<name>.md plugins/prompt-library/commands`.
+- Validate the whole marketplace with `claude plugin validate .`
+
 ## Repository Layout
 
 ```
@@ -18,13 +62,15 @@ gpt-prompts/
 │   ├── coding/          # Code-related prompts
 │   ├── writing/         # Content creation prompts
 │   └── analysis/        # Data analysis prompts
-├── skills/               # Claude/Copilot skills
-│   ├── _template/       # Template for new skills
-│   │   └── SKILL.md
-│   └── updated-skills/  # Active skill definitions
-│       ├── prompt-generator/
-│       ├── prompt-judge/
-│       └── prompt-optimizer/
+├── .claude-plugin/       # Marketplace catalog (marketplace.json)
+├── plugins/              # Claude Code plugins (each with .claude-plugin/plugin.json)
+│   ├── prompt-engineering/   # prompt-generator, prompt-judge, prompt-optimizer skills
+│   ├── aws-architect/        # 9-skill AWS solutions-architect suite
+│   ├── inbox-organizer/      # inbox triage skill
+│   ├── admin-assistant/      # admin-assistant, meeting-prep, one-on-one-prep skills
+│   └── prompt-library/       # prompts/ converted to slash commands (generated)
+├── skills/
+│   └── _template/       # Template for new skills
 ├── tests/               # Validation scripts and test runs
 │   ├── validate-prompt.sh
 │   ├── validate-skill.sh
@@ -113,13 +159,16 @@ Replace:
 
 ## Skills
 
-Skills are Claude/Copilot instruction files that extend AI assistant capabilities. Each skill lives in its own directory under `skills/updated-skills/` as a `SKILL.md` file with YAML frontmatter.
+Skills are Claude Code instruction files that extend AI assistant capabilities. Each skill lives in its own directory under `plugins/<plugin>/skills/<name>/` as a `SKILL.md` file with YAML frontmatter. There are 16 skills across 4 skill-bearing plugins (a 5th plugin, `prompt-library`, ships generated slash commands instead of skills):
 
-| Skill | Description |
-|-------|-------------|
-| [prompt-generator](skills/updated-skills/prompt-generator/SKILL.md) | Guide users through prompt creation via discovery → synthesis → iteration |
-| [prompt-judge](skills/updated-skills/prompt-judge/SKILL.md) | Evaluate and refine prompts for production deployment |
-| [prompt-optimizer](skills/updated-skills/prompt-optimizer/SKILL.md) | Optimize prompts for token efficiency while preserving functionality |
+| Plugin | Skills | Summary |
+|--------|--------|---------|
+| [prompt-engineering](plugins/prompt-engineering/) | prompt-generator, prompt-judge, prompt-optimizer | Generate, evaluate, and compress production prompts |
+| [aws-architect](plugins/aws-architect/) | aws-architect, aws-discovery, aws-architecture-options, aws-deep-architecture, aws-architecture-review, aws-diagrams, aws-iac-guide, aws-risk-register, aws-compliance-assessment | 9-skill AWS solutions-architect suite: discovery through review, diagrams, IaC guidance, risk, and compliance |
+| [inbox-organizer](plugins/inbox-organizer/) | inbox-organizer | Inbox triage and organization |
+| [admin-assistant](plugins/admin-assistant/) | admin-assistant, meeting-prep, one-on-one-prep | Unified email/calendar/task workflow, meeting prep briefs, 1:1 prep reports |
+
+See each plugin's own `SKILL.md` files for full details, or browse [prompts/INDEX.md](prompts/INDEX.md) for the generated catalog.
 
 ### Skill Format
 
@@ -135,9 +184,9 @@ description: What this skill does. Include trigger phrases for invocation.
 ### Adding a New Skill
 
 ```bash
-scripts/new-skill.sh my-new-skill
-# Edit skills/updated-skills/my-new-skill/SKILL.md
-tests/validate-skill.sh skills/updated-skills/my-new-skill/SKILL.md
+scripts/new-skill.sh <plugin> my-new-skill
+# Edit plugins/<plugin>/skills/my-new-skill/SKILL.md
+tests/validate-skill.sh plugins/<plugin>/skills/my-new-skill/SKILL.md
 scripts/generate-index.sh
 ```
 
@@ -237,7 +286,7 @@ Validation uses schemas in `schema/` via Node.js validators (built-ins only; no 
 tests/validate-prompt.sh prompts/coding/my-prompt.md
 
 # Validate a single skill
-tests/validate-skill.sh skills/updated-skills/my-skill/SKILL.md
+tests/validate-skill.sh plugins/<plugin>/skills/my-skill/SKILL.md
 
 # Validate all prompts and skills
 tests/validate-all.sh

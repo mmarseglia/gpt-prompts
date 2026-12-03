@@ -24,6 +24,20 @@ function getField(yaml, fieldName) {
 
   let value = match[1].trim();
 
+  // YAML block scalar (| or >, with optional chomping indicator):
+  // the value is the following indented lines, joined.
+  if (/^[|>][+-]?$/.test(value)) {
+    const lines = yaml.split('\n');
+    const startIdx = lines.findIndex((l) => l.match(new RegExp(`^${fieldName}:`)));
+    const block = [];
+    for (let i = startIdx + 1; i < lines.length; i++) {
+      if (lines[i].trim() === '') { block.push(''); continue; }
+      if (!/^\s+/.test(lines[i])) break;
+      block.push(lines[i].trim());
+    }
+    return block.join(' ').trim();
+  }
+
   // Remove quotes
   if ((value.startsWith('"') && value.endsWith('"')) ||
       (value.startsWith("'") && value.endsWith("'"))) {
